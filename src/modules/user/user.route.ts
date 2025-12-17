@@ -9,6 +9,10 @@ router.post("/", userControllers.CreateUser)
 
 router.get("/", userControllers.getUser)
 router.get("/:id", userControllers.getSingleuser)
+router.put("/:id", userControllers.putUser );
+router.delete("/:id", userControllers.deleteuser);
+
+
 
 
 export const userRoutes = router;

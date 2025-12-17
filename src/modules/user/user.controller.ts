@@ -65,6 +65,61 @@ const getSingleuser = async (req: Request, res: Response) => {
   }
 }
 
+
+const putUser = async (req: Request, res: Response) => {
+  // console.log(req.params.id);
+  const { name, email } = req.body;
+  try {
+    const result = await userServices.putSingleuser(req.params.id as string, name, email) ;
+
+    if (result.rows.length === 0) {
+      res.status(404).json({
+        success: false,
+        message: "User not found",
+      });
+    } else {
+      res.status(200).json({
+        success: true,
+        message: "User updated successfully",
+        data: result.rows[0],
+      });
+    }
+  } catch (err: any) {
+    res.status(500).json({
+      success: false,
+      message: err.message,
+    });
+  }
+}
+
+
+
+const deleteuser =  async (req: Request, res: Response) => {
+  // console.log(req.params.id);
+  try {
+    const result = await userServices.deleteSingleuser(req.params.id as string) ;
+
+    if (result.rowCount === 0) {
+      res.status(404).json({
+        success: false,
+        message: "User not found",
+      });
+    } else {
+      res.status(200).json({
+        success: true,
+        message: "User deleted successfully",
+        data: result.rows,
+      });
+    }
+  } catch (err: any) {
+    res.status(500).json({
+      success: false,
+      message: err.message,
+    });
+  }
+}
+
+
 export const userControllers = {
-  CreateUser, getUser, getSingleuser
+  CreateUser, getUser, getSingleuser,putUser, deleteuser
 }
